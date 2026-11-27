@@ -2,11 +2,11 @@
 
 Tags: custom css, per-page css, post-specific, page-specific, woocommerce
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
 Contributors: lukasznowicki
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=LEXEGNRGEF7H4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ You may pass a product ID, a `WP_Post`, or a `WC_Product` instance.
 3. Plugin settings screen.
 
 == Changelog ==
+= 0.3.2 =
+* Release date: 2026-11-27
+* Fixed CSS backslash escapes (for example content: '\2022') being removed when a post, page, or product is saved. Thank you @tremlas for the report.
+
 = 0.3.1 =
 * Release date: 2026-07-23
 * Fixed "single page view only" checkbox not reflecting the saved value (and overwriting it on save)
@@ -157,6 +161,9 @@ You may pass a product ID, a `WP_Post`, or a `WC_Product` instance.
 * Initial release
 
 == Upgrade Notice ==
+= 0.3.2 =
+Preserves CSS backslash escapes such as \2022 when a post, page, or product is saved. Recommended update.
+
 = 0.3.1 =
 Fixes the "single page view only" checkbox, CSS validation without a CDN, style-tag sanitization, WooCommerce permissions, wp_head output, and best-effort product CSS for secondary WooCommerce loops. Recommended update.
 

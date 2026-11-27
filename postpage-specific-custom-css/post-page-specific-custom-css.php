@@ -3,12 +3,12 @@
  * Plugin Name: Post/Page Specific Custom Code
  * Plugin URI: https://wordpress.org/plugins/postpage-specific-custom-css/
  * Description: Add custom CSS to individual posts, pages, and WooCommerce products. Includes a dedicated editor on the edit screen, and an option to load styles only on single views or also on archives.
- * Version: 0.3.1
+ * Version: 0.3.2
  * Author: Łukasz Nowicki
  * Author URI: https://lukasznowicki.info/
  * Requires at least: 5.0
  * Requires PHP: 7.4
- * Tested up to: 7.0
+ * Tested up to: 7.2
  * Text Domain: postpage-specific-custom-css
  * License: GPLv2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -923,12 +923,14 @@ class Plugin {
         if ( ! $this->user_can_edit_css( $post ) ) {
             return;
         }
+        // $_POST is slashed. Sanitize the real CSS, then wp_slash() for update_metadata(), which unslashes once.
+        // Without that re-slash, CSS escapes such as \2022 are stripped on save.
         $phylax_ppsccss_css         = $this->sanitize_css_for_style_tag( wp_unslash( self::stringify( $_POST['phylax_ppsccss_css'] ?? '' ) ) );
         $phylax_ppsccss_single_only = (int) ( $_POST['phylax_ppsccss_single_only'] ?? 0 );
         if ( ( $phylax_ppsccss_single_only < 0 ) || ( $phylax_ppsccss_single_only > 1 ) ) {
             $phylax_ppsccss_single_only = 0;
         }
-        update_post_meta( $post_id, self::POST_META_CSS, $phylax_ppsccss_css );
+        update_post_meta( $post_id, self::POST_META_CSS, wp_slash( $phylax_ppsccss_css ) );
         update_post_meta( $post_id, self::POST_META_SINGLE, $phylax_ppsccss_single_only );
         // Legacy client-side "valid" flag — no longer used; drop on save.
         delete_post_meta( $post_id, '_phylax_ppsccss_valid' );
